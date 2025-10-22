@@ -4,9 +4,11 @@ const router = express.Router();
 const path = require("path");
 
 // Handle the main routes
-router.get("/", (req, res) => res.send("Hello World!"));
+router.get("/", (req, res) => res.send("<h1>Hello World!</h1>"));
 
-router.get("/about", (req, res) => res.send("<h1>This is the about page</h1>"));
+router.get("/about", (req, res) =>
+  res.send("<h1>This is the about me page</h1>")
+);
 
 router.get("/contact", (req, res) => res.send("<h1>Contact me anytime!</h1>"));
 
@@ -22,16 +24,22 @@ router.get("/welcome/:user/", (req, res) => {
 
 //two chained route handlers
 const chain1 = function (req, res, next) {
-  console.log("Chained route handler 1 called");
+  req.chain1 = "Hello from chain 1! ";
   next();
 };
 const chain2 = function (req, res, next) {
-  console.log("Chained route handler 2 called");
+  req.chain2 = "Hello from chain 2! ";
   next();
 };
 
+//route with two chained handlers
 router.get("/chain", [chain1, chain2], (req, res) => {
-  res.send("<h1>This route has two chained route handlers!</h1>"); //sends a response after previous handlers
+  res.send(
+    "<h1>" +
+      req.chain1 +
+      req.chain2 +
+      "</h1><p>This route has two chained route handlers!</p>"
+  );
 });
 
 router.get(
